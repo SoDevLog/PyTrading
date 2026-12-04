@@ -7,7 +7,7 @@
 
 Free Open Software Platform for traders who want to master technical trading with Python. **TradingInPython** is a Python-based trading platform for financial market analysis and technical trading.
 
-⭐ **Star PyTrading** to follow the development of **TradingInPython**, its trading strategies, indicators, and trading examples in Python, don't forget to **click on star** to the top right.
+⭐ **Please Star PyTrading** to follow the development of **TradingInPython**, its trading strategies, indicators, and trading examples in Python, don't forget to **click on star** to the top right.
 
 <div align="center">
   <a href="https://www.trading-et-data-analyses.com/p/plateforme-de-trading-technique.html">
@@ -22,6 +22,7 @@ Free Open Software Platform for traders who want to master technical trading wit
 - [Key Features](#key-features)
 - [Getting Started](#getting-started)
 - [Trading Strategies](#trading-strategies)
+- [Financial market analysis](#financial-market-analysis-dashboard)
 - [Users' Guide](#users-guide)
 - [For devlopers](#for-developers-in-python)
 - [Script runner](#script-runner)
@@ -159,6 +160,28 @@ Take a deep dive into digital signal processing with Kalman filter trend predict
 - [Kalman filter documentation](https://trading-in-python.sodevlog.com/strategies/kalman-filter/)
 
 Discover many others strategies while downloading and running the platform **TradingInPython**.
+
+## Financial Market Analysis Dashboard
+
+### Morning briefing
+
+The Morning briefing shows you the market's feeling :
+
+<img src="images/market_briefing.png" alt="TradingInPython - Morning Briefing">
+
+Find out more explainations :
+
+- [Market dashboard morning briefing](https://trading-in-python.sodevlog.com/market-dashboard/briefing/)
+
+### Dashboard market barometer
+
+The financial markets barometer shows you where investors' money is moving :
+
+<img src="images/market_barometer.png" alt="TradingInPython - Market Barometer">
+
+Find out more explainations :
+
+- [Market barometer](https://trading-in-python.sodevlog.com/market-dashboard/rotation-sectorielle/)
 
 ## Users' Guide
 
