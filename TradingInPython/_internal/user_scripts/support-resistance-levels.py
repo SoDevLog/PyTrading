@@ -446,12 +446,11 @@ def plot_supports_resistances(
 # main() appelé par script_runner de TradingInPython
 #
 def main():
-    matplotlib.use("Agg") # script_runner : thread secondaire, rendu différé via api.show_figure()
     from styles.watermark import Watermark
     from user_scripts.api import api
 
     if not api.check_parameters( ['ticker', 'period', 'interval'] ):
-        exit(1)
+        raise RuntimeError("Paramètres API manquants.")
 
     title = f"{api.name or api.ticker} - Dynamic S/R"
     

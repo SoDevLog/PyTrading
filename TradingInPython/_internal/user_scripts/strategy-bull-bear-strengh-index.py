@@ -597,11 +597,10 @@ def plot_bsi(ticker: str = "AAPL",
 # main() appelé explicitement par script_runner
 #
 def main():
-    matplotlib.use("Agg") # script_runner : thread secondaire, rendu différé via api.show_figure()
     from user_scripts.api import api
 
     if not api.check_parameters( ['ticker', 'period', 'interval'] ):
-        exit(1)
+        raise RuntimeError("Paramètres API manquants.")
 
     fig = plot_bsi( api.ticker, period=api.period, interval=api.interval, df=api.df )
     fig.tight_layout()
@@ -610,7 +609,7 @@ def main():
 if run_standalone:
     matplotlib.use("TkAgg") # standalone : thread principal, affichage direct OK
     
-    TICKER   = "NVDA" #  AI.PA BN.PA MSFT NVDA AIR.PA AAPL AMZN GOOGL TSLA META NFLX
+    TICKER   = "AI.PA" #  AI.PA BN.PA MSFT NVDA AIR.PA AAPL AMZN GOOGL TSLA META NFLX
     PERIOD   = "1y"
     INTERVAL = "1d"
 

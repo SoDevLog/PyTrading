@@ -260,7 +260,6 @@ def plot_graphs():
     return fig
 
 def main():
-    matplotlib.use("Agg")
     from user_scripts.api import api
     
     fig = plot_graphs()

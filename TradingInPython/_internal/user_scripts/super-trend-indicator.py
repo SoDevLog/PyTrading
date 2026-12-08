@@ -62,11 +62,10 @@ def plot_supertrend( ax, data, st_df, price_color='black', show_markers=True, do
 # main() appelé explicitement par script_runner
 #
 def main():
-    matplotlib.use("Agg") # script_runner thread secondaire rendu différé via api.show_figure()
     from user_scripts.api import api
 
     if not api.check_parameters( ['ticker', 'period', 'interval'] ):
-        exit(1)
+        raise RuntimeError("Paramètres API manquants.")
 
     if api.df is None or api.df.empty:
         import yfinance

@@ -887,7 +887,7 @@ def show_scan_report( df_scan: pd.DataFrame, nb_tickers: int ) -> Figure:
     ]
 
     # --- Géométrie (1 unité = 0.01 pouce) --- #
-    OUT, IN, CELL_PAD = 20, 14, 8
+    OUT, IN, CELL_PAD = 20, 14, 6
     TITLE_H, HEADER_H, ROW_H, FOOTER_H = 110, 44, 42, 84
     W = 2 * (OUT + IN) + sum( column[2] for column in columns )
     visible_rows = max( len( df_scan ), 1 )
