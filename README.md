@@ -24,8 +24,8 @@ Free Open Software Platform for traders who want to master technical trading wit
 - [Trading Strategies](#trading-strategies)
 - [Financial market analysis](#financial-market-analysis-dashboard)
 - [Users' Guide](#users-guide)
+- [User's scripts](#users-scripts)
 - [For devlopers](#for-developers-in-python)
-- [Script runner](#script-runner)
 - [Releases notes](#releases-notes)
 - [Licensing](#licensing)
 - [Requirements](#requirements)
@@ -193,6 +193,26 @@ This one can be translated in any language :
 
 - [Trading Platform's Marketing Documentation](https://www.trading-et-data-analyses.com/p/documentation-plateforme-de-trading.html)
 
+## User's Scripts
+
+Thank's to Python, the platform can execute scripts in a Python environnement.
+
+User's scripts are many samples on Technical Analysis, Trading Strategies, Fundamental Analysis, Market Data, AI & Machine Learning, Finance & Research :
+
+- [Samples of user's scripts you can run or modify for your needs](./TradingInPython/_internal/user_scripts)
+
+So **you don't need to program in Python** to get the result, you just have to execute the script.
+
+### Script runner
+
+The purpose of the component `script_runner` is to enable the execution of Python scripts from the trading platform.
+
+So you can execute samples or you can execute your own script :
+
+- [Documentation on script runner](https://trading-in-python.sodevlog.com/script-interpreter/interface/)
+
+So you can develop your **own technical trading ideas** based on scripts samples and go further.
+
 ## For developers in Python
 
 ### Open software
@@ -236,24 +256,6 @@ You would like to adapt a part of the platform to suit your needs?
 Please feel free to **contact us** :
 
 - [Contact TradingInPython's support](https://www.trading-et-data-analyses.com/p/formulaire-de-contact.html)
-
-## Script runner
-
-Thank's to Python the platform can execute scripts in a Python environnement.
-
-**Script runner** allows you to execute your own script :
-
-- [Documentation on script runner](https://trading-in-python.sodevlog.com/script-interpreter/interface/)
-
-So you can develop your **own technical trading ideas**.
-
-### User's scripts
-
-Samples on Technical Analysis, Trading Strategies, Fundamental Analysis, Market Data, AI & Machine Learning, Finance & Research :
-
-- [Samples of user's scripts you can run or modify for your needs](./TradingInPython/_internal/user_scripts)
-
-So **you don't need to program in Python**, you just have to execute the script.
 
 ## Releases notes
 
