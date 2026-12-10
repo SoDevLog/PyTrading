@@ -1,4 +1,4 @@
-""" strategy_tool - Smart Money Detection
+""" strategy_tool - Smart Money Concept
 
     - Init_Check_Box : intialiser les checkbox du graphe
     
@@ -46,6 +46,7 @@ class strategy_smart_money:
         self.params = SMC_Params()
         self.engine = SMC_Engine( self.params )
         self.init = False
+        self.can_redraw = None
 
         self.get_configuration()
 
@@ -164,45 +165,36 @@ class strategy_smart_money:
         _row += 1
         ttk.Label( content, text="Liquidity threshold :" ).grid( row=_row, column=0, sticky="w", **padding_options )
         self.var_liquidity = tk.DoubleVar( value=self.params.liquidity_threshold )
-        ttk.Spinbox( content, from_=0.001, to=0.05, increment=0.001,
+        ttk.Spinbox( content, from_=0.001, to=0.05, increment=0.001, command=self.on_spinbox_click,
             textvariable=self.var_liquidity, width=8).grid( row=_row, column=1, **padding_options )
 
         # ATR period
         _row += 1
         ttk.Label( content, text="ATR period :").grid( row=_row, column=0, sticky="w", **padding_options )
         self.var_atr = tk.IntVar( value=self.params.atr_period )
-        ttk.Spinbox( content, from_=5, to=50, textvariable=self.var_atr, width=8).grid( row=_row, column=1, **padding_options )
+        ttk.Spinbox( content, from_=5, to=50, command=self.on_spinbox_click,
+            textvariable=self.var_atr, width=8).grid( row=_row, column=1, **padding_options )
 
-        # Displacement threshold
+        # Displacement ratio
         _row += 1
         ttk.Label( content, text="Displacement ratio :" ).grid( row=_row, column=0, sticky="w", **padding_options )
         self.var_disp = tk.DoubleVar( value=self.params.displacement_body_ratio )
-        ttk.Spinbox( content, from_=0.1, to=0.95, increment=0.05,
+        ttk.Spinbox( content, from_=0.1, to=0.95, increment=0.05, command=self.on_spinbox_click,
             textvariable=self.var_disp, width=8).grid( row=_row, column=1, **padding_options )
 
         # Minimum body vs ATR to mark FVG
         _row += 1
         ttk.Label( content, text="FVG displacement ATR :" ).grid( row=_row, column=0, sticky="w", **padding_options )
         self.var_fvg = tk.DoubleVar( value=self.params.fvg_displacement_atr_ratio )
-        ttk.Spinbox( content, from_=0.1, to=0.7, increment=0.05,
+        ttk.Spinbox( content, from_=0.1, to=0.7, increment=0.05, command=self.on_spinbox_click,
             textvariable=self.var_fvg, width=8).grid( row=_row, column=1, **padding_options )
         
         # ---------------------------------------------------------------------
-        
+                
         _row += 1
-        _tki = ttk.Button( content, text="Reset", command=self.reset_smc_params )
+        _tki = ttk.Button( content, text="Reset", style="Custom.TButton", command=self.reset_smc_params )
         Tooltip( _tki, "Réinitialiser les paramètres au moteur SMC" )
         _tki.grid( row=_row, column=0, columnspan=2, padx=5, pady=(15,5) )
-        
-        _row += 1
-        _tki = ttk.Button( content, text="Apply", command=self.run_engine_smc_and_redraw )
-        Tooltip( _tki, "Appliquer les nouveaux paramètres au moteur SMC et redessiner le graph" )
-        _tki.grid( row=_row, column=0, columnspan=2, padx=5, pady=(5,15) )
-        
-        # _row += 1
-        # _tti = ttk.Button( content, text="Redraw", command=self.draw_update_graph )
-        # Tooltip( _tti, "Redessiner le graphe avec les nouveaux paramètres" )
-        # _tti.grid( row=_row, column=0, columnspan=2, **padding_options )
         
     # ----------------------------------------------------------------------------
 
@@ -284,6 +276,8 @@ class strategy_smart_money:
         self.var_disp.set( smc.displacement_body_ratio )
         self.var_fvg.set( smc.fvg_displacement_atr_ratio )
 
+        self.run_engine_smc_and_redraw()
+
     # -------------------------------------------------------------------------
 
     def run_engine_smc_and_redraw( self ):
@@ -329,8 +323,10 @@ class strategy_smart_money:
 
     # -------------------------------------------------------------------------
 
-    def on_spinbox_click( self ):
-        self.run_engine_smc_and_redraw()
+    def on_spinbox_click( self, event=None ):
+        if self.can_redraw:
+            self.window.after_cancel( self.can_redraw )
+        self.can_redraw = self.window.after( 100, self.run_engine_smc_and_redraw )
 
     # -------------------------------------------------------------------------
     # 'r' to remove element
@@ -579,19 +575,18 @@ class strategy_smart_money:
 
     # -------------------------------------------------------------------------
 
-    # Keep the update meaning
-    #
     def draw_update_graph( self ):
-
-        # Nettoyer l'axe existant
-        self.ax.clear()
-
-        self.draw_main_graph( self.ax, self.intraday, width=0.8 )
-
-        # Recreate all annotations for ax_main
-        self.command_update_graphs()
-
-        self.ax.set_title( self.template.format( self.add_title() ) )
+        
+        for key, artists in self.artists.items():
+            if key == 'candles':
+                continue
+            for a in artists:
+                try: a.remove()
+                except ( ValueError, NotImplementedError ): pass
+            self.artists[ key ] = []
+            
+        self.create_overlays( self.ax, self.data_smc )
+        self.canvas.draw_idle()
 
     # ----------------------------------------------------------------------------
     # Add in title specific data for strategy
