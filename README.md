@@ -7,7 +7,7 @@
 
 Free Open Software Platform for traders who want to master technical trading with Python. **TradingInPython** is a Python-based trading platform for financial market analysis and technical trading.
 
-⭐ **Please Star PyTrading** to follow the development of **TradingInPython**, its trading strategies, indicators, and trading examples in Python, don't forget to **click on star** to the top right.
+⭐ **Please think about put a Star** to the project PyTrading to follow the developments of **TradingInPython**, its trading strategies, indicators, and trading examples in Python, don't forget to **click on star** to the top right.
 
 <div align="center">
   <a href="https://www.trading-et-data-analyses.com/p/plateforme-de-trading-technique.html">
@@ -286,14 +286,6 @@ You will receive it by email to activate your Trading platform.
 - On Windows 7 you can try but most of the time you'll get error, so you need a **Windows more than 7**.
 - On MacOS and Linux you **must wait** a while, but remember Python is all platforms compatible.
 - You will need **a large screen** of course to navigate into graphs
-
-## Fundamental analysis
-
-Algorithmic trading is great, but it's even better when it's confirmed by fundamental analysis.
-
-Find algorithms that will enables you to perform accounting analysis of stocks market with **yfinance**.
-
-- [Fundamental analysis](./TradingInPython/Z-Integration/yfinance)
 
 ## Home page
 
