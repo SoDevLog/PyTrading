@@ -49,7 +49,7 @@ import numpy
 """
 def rsi( data, window=14 ):
     delta = data['Close'].diff(1)
-    delta[0] = delta[1] # 0 is always NaN, delta[1] is better than NaN
+    delta.iloc[0] = delta.iloc[1] # 0 is always NaN, delta[1] is better than NaN
     
     gain = ( delta.where(delta > 0, 0) )
     loss = ( -delta.where(delta < 0, 0) )
@@ -330,34 +330,31 @@ def atr( data, period=14 ):
 
 def atr_rolling( data, period=14 ):
     """
-    ATR avec des valeurs calculées dès la première période, similaire au comportement d'un rolling window.
-    Version optimisée utilisant les fonctions numpy pour de meilleures performances
+    ATR de Wilder calculé dès la première bougie :
+    moyenne cumulative sur les 'period' premières valeurs, puis lissage de Wilder.
     """
-    high = numpy.array(data['High'])
-    low = numpy.array(data['Low'])
-    close = numpy.array(data['Close'])
+    high = data['High'].to_numpy( dtype=float )
+    low = data['Low'].to_numpy( dtype=float )
+    prev_close = data['Close'].to_numpy( dtype=float )[:-1]
 
-    # Calcul du True Range
-    high_low = high - low
-    high_close = numpy.concatenate([[0], numpy.abs(high[1:] - close[:-1])])
-    low_close = numpy.concatenate([[0], numpy.abs(low[1:] - close[:-1])])
+    # True Range (la 1ère bougie n'a pas de clôture précédente : High - Low)
+    true_range = high - low
+    true_range[1:] = numpy.maximum.reduce( [
+        true_range[1:],
+        numpy.abs( high[1:] - prev_close ),
+        numpy.abs( low[1:]  - prev_close ),
+    ] )
 
-    true_range = numpy.maximum(high_low, numpy.maximum(high_close, low_close))
-    
-    atr = numpy.zeros_like(true_range)
-    atr[0] = true_range[0]
-    
-    # Utiliser numpy.cumsum pour calculer les moyennes cumulatives
-    cumsum_tr = numpy.cumsum(true_range)
-    
-    for i in range(1, len(true_range)):
-        if i < period:
-            # Moyenne simple des éléments disponibles
-            atr[i] = cumsum_tr[i] / (i + 1)
-        else:
-            # Formule de Wilder
-            atr[i] = (atr[i-1] * (period-1) + true_range[i]) / period
-    
+    # Amorçage : moyenne cumulative
+    n = len( true_range )
+    atr = numpy.cumsum( true_range ) / numpy.arange( 1, n + 1 )
+
+    # Lissage de Wilder = EMA (alpha = 1/period), amorcée sur la moyenne de la 1ère période
+    if n > period:
+        seed = true_range[period-1:].copy()
+        seed[0] = atr[period-1]
+        atr[period-1:] = pandas.Series( seed ).ewm( alpha=1/period, adjust=False ).mean().to_numpy()
+
     return atr
 
 # -----------------------------------------------------------------------------
@@ -621,10 +618,17 @@ def obv( prices, volumes ):
 def adx( high, low, close, period=14 ):
     
     # Conversion en numpy arrays si nécessaire
-    high = numpy.array(high)
-    low = numpy.array(low)
-    close = numpy.array(close)
+    high = numpy.asarray(high, dtype=float)
+    low = numpy.asarray(low, dtype=float)
+    close = numpy.asarray(close, dtype=float)
+
+    length = len(close)
     
+    # Résultats initialisés avec NaN
+    adx_values = numpy.full(length, numpy.nan)
+    plus_di = numpy.full(length, numpy.nan)
+    minus_di = numpy.full(length, numpy.nan)
+        
     # Calcul du True Range (TR)
     def true_range(h, l, c):
         tr1 = h[1:] - l[1:]  # High - Low
@@ -646,7 +650,8 @@ def adx( high, low, close, period=14 ):
     # Fonction de lissage (Wilder's smoothing)
     def wilder_smooth( data, period ):
         smoothed = numpy.zeros_like( data )
-        smoothed[ period-1 ] = numpy.mean( data[:period] )
+        # Initialisation par somme des premières valeurs
+        smoothed[ period-1 ] = numpy.sum( data[:period] )
         
         for i in range( period, len(data) ):
             smoothed[i] = ( smoothed[i-1] * (period - 1) + data[i] ) / period
