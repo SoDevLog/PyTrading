@@ -178,7 +178,8 @@ Ces exemples explorent différentes approches d'analyse financière et de recher
 | [`dataroma-buffett-000.py`](dataroma-buffett-000.py) | Explorer les positions attribuées à Berkshire Hathaway sur le site Dataroma. Fabriquer l'indice pour [Trader comme Warren Buffet](https://www.trading-et-data-analyses.com/2025/04/fabriquer-lindice-warren-buffett.html). |
 | [`juste-valeur-FCF.py`](juste-valeur-FCF.py) | Estimer une juste valeur à partir de projections de *Free Cash Flow* (FCF). |
 | [`indice-market-000.py`](indice-market-000.py) | Comparer des indices boursiers, avec un exemple autour du S&P 500. |
-| [`greenblatt-000.py`](greenblatt-000.py) | Explorer la *Magic Formula* de Joel Greenblatt. |
+| [`greenblatt-001.py`](greenblatt-001.py) | Explorer la _Magic Formula_ de Joel Greenblatt. |
+| [`greenblatt-table-001.py`](greenblatt-table-001.py) | Explorer la _Magic Formula_ de Joel Greenblatt with table. |
 | [`market-calendar-000.py`](market-calendar-000.py) | Consulter un calendrier des jours d'ouverture des marchés boursiers. |
 
 ---
