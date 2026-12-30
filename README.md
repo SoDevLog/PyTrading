@@ -241,7 +241,7 @@ Read the documentation on the platform strategy's API :
 
 ### You'd like to contribute
 
-First of all ⭐ **Star PyTrading** to follow the development of **TradingInPython**.
+First of all ⭐ **Star PyTrading** then click on 👁️ **Watch** to follow the development of **TradingInPython**.
 
 You should be interested by devloping the project, learn about Python, about trading strategy, about technical analysies, ...
 
